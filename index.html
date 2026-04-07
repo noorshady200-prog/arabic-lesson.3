@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أجزاء الجسم - نوران محمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F0FFF4;
+  --primary:#00A550;
+  --secondary:#00C853;
+  --accent:#69F0AE;
+  --green:#00E676;
+  --text:#1A3A1A;
+  --shadow:0 8px 32px rgba(0,0,0,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Tajawal',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 10% 15%,rgba(0,165,80,.10) 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 80%,rgba(0,200,83,.12) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 50%,rgba(105,240,174,.09) 0%,transparent 60%);}
+header{background:linear-gradient(135deg,#00A550 0%,#00C853 50%,#69F0AE 100%);padding:18px 20px 16px;text-align:center;color:white;box-shadow:0 6px 24px rgba(0,165,80,.45);position:relative;z-index:2;}
+.teacher-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.22);border-radius:50px;padding:5px 18px;margin-bottom:8px;font-size:.88rem;font-weight:700;}
+header h1{font-size:2.2rem;font-weight:900;text-shadow:2px 3px 0 rgba(0,0,0,.22);}
+header p{font-size:.9rem;opacity:.92;margin-top:3px;}
+.emoji-row{font-size:1.6rem;margin-top:6px;letter-spacing:6px;}
+.tabs{display:flex;justify-content:center;gap:10px;padding:18px 16px 0;flex-wrap:wrap;position:relative;z-index:1;}
+.tab-btn{background:white;border:3px solid transparent;border-radius:50px;padding:10px 22px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+.tab-btn:hover{transform:translateY(-3px);}
+.tab-btn.active{background:linear-gradient(135deg,#00A550,#00C853);color:white;border-color:transparent;}
+.section{display:none;padding:22px 16px 50px;position:relative;z-index:1;}
+.section.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section-title{text-align:center;font-size:1.4rem;font-weight:900;color:var(--primary);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.verbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;max-width:900px;margin:0 auto 30px;}
+.verb-card{border-radius:28px;padding:24px 16px 18px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer;}
+.verb-card:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 16px 40px rgba(0,0,0,.18);}
+.verb-card.v1{background:linear-gradient(160deg,#E8F5E9,#C8E6C9);}
+.verb-card.v2{background:linear-gradient(160deg,#F1F8E9,#DCEDC8);}
+.verb-card.v3{background:linear-gradient(160deg,#E0F2F1,#B2DFDB);}
+.verb-card.v4{background:linear-gradient(160deg,#E8F5E9,#A5D6A7);}
+.verb-card.v5{background:linear-gradient(160deg,#F0FFF4,#CCFF90);}
+.verb-card.v6{background:linear-gradient(160deg,#E8F5E9,#B9F6CA);}
+.verb-emoji{font-size:3.8rem;margin-bottom:10px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15));}
+.verb-arabic{font-size:2.1rem;font-weight:900;line-height:1;margin-bottom:5px;}
+.verb-card.v1 .verb-arabic{color:#1B5E20;}
+.verb-card.v2 .verb-arabic{color:#2E7D32;}
+.verb-card.v3 .verb-arabic{color:#00695C;}
+.verb-card.v4 .verb-arabic{color:#1B5E20;}
+.verb-card.v5 .verb-arabic{color:#33691E;}
+.verb-card.v6 .verb-arabic{color:#004D40;}
+.verb-english{font-size:.88rem;color:#666;font-family:'Fredoka One',sans-serif;margin-bottom:10px;}
+.type-badge{font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:20px;color:white;display:inline-block;margin-bottom:12px;}
+.badge-mufrad{background:linear-gradient(90deg,#00A550,#00C853);}
+.badge-muthanna{background:linear-gradient(90deg,#1565C0,#1976D2);}
+.sentences-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;max-width:960px;margin:0 auto;}
+.sentence-card{border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s;}
+.sentence-card:hover{transform:scale(1.015);}
+.sentence-card.s1{background:linear-gradient(140deg,#E8F5E9,#C8E6C9);}
+.sentence-card.s2{background:linear-gradient(140deg,#F1F8E9,#DCEDC8);}
+.sentence-card.s3{background:linear-gradient(140deg,#E0F2F1,#B2DFDB);}
+.sentence-card.s4{background:linear-gradient(140deg,#E8F5E9,#A5D6A7);}
+.sentence-card.s5{background:linear-gradient(140deg,#F0FFF4,#CCFF90);}
+.sentence-card.s6{background:linear-gradient(140deg,#E8F5E9,#B9F6CA);}
+.sentence-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sentence-emoji{font-size:2.4rem;}
+.sentence-arabic{font-size:1.55rem;font-weight:900;line-height:1.3;}
+.sentence-card.s1 .sentence-arabic{color:#1B5E20;}
+.sentence-card.s2 .sentence-arabic{color:#2E7D32;}
+.sentence-card.s3 .sentence-arabic{color:#00695C;}
+.sentence-card.s4 .sentence-arabic{color:#1B5E20;}
+.sentence-card.s5 .sentence-arabic{color:#33691E;}
+.sentence-card.s6 .sentence-arabic{color:#004D40;}
+.sentence-english{font-size:.83rem;color:#555;font-family:'Fredoka One',sans-serif;margin-bottom:10px;}
+.sentence-breakdown{background:rgba(255,255,255,.7);border-radius:12px;padding:8px 12px;font-size:.78rem;color:#444;line-height:1.8;}
+.sentence-breakdown span{font-weight:900;}
+.sent-type-tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.72rem;font-weight:700;margin-bottom:8px;color:white;}
+.tag-mufrad{background:linear-gradient(90deg,#00A550,#00C853);}
+.tag-muthanna{background:linear-gradient(90deg,#1565C0,#1976D2);}
+.play-btn{background:linear-gradient(135deg,#00A550,#00C853);border:none;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 16px;border-radius:50px;color:white;font-family:'Tajawal',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,165,80,.35);margin-top:8px;min-width:92px;justify-content:center;}
+.play-btn:hover:not(:disabled){transform:scale(1.08);}
+.play-btn:disabled{opacity:.6;cursor:wait;}
+.play-btn.playing{animation:btnPulse .55s infinite alternate;background:linear-gradient(135deg,#004D40,#00695C);}
+@keyframes btnPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* Audio button centered under sentence */
+.sentence-audio{text-align:center;margin-top:10px;}
+
+.rule-box{background:white;border-radius:24px;padding:22px;box-shadow:var(--shadow);max-width:700px;margin:0 auto 18px;border-right:6px solid var(--primary);}
+.rule-box h3{font-size:1.2rem;font-weight:900;color:var(--primary);margin-bottom:12px;}
+.rule-item{background:var(--bg);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px;font-size:.95rem;line-height:1.6;}
+.rule-icon{font-size:1.4rem;flex-shrink:0;}
+.two-formula{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:0 auto 20px;}
+.formula-mini{border-radius:18px;padding:18px 14px;text-align:center;font-size:1.05rem;font-weight:900;color:white;}
+.formula-mini.fm{background:linear-gradient(135deg,#00A550,#00C853);}
+.formula-mini.fm2{background:linear-gradient(135deg,#1565C0,#1976D2);}
+.quiz-container{max-width:680px;margin:0 auto;}
+.quiz-progress{display:flex;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.progress-dot{width:15px;height:15px;border-radius:50%;background:#E5E7EB;transition:all .3s;}
+.progress-dot.done{background:#00E676;transform:scale(1.2);}
+.progress-dot.current{background:var(--primary);transform:scale(1.35);box-shadow:0 0 0 4px rgba(0,165,80,.25);}
+.progress-dot.wrong-done{background:#FF1744;}
+.score-bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.score-pill{background:white;border-radius:50px;padding:7px 18px;box-shadow:0 3px 12px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;}
+.arrange-card{background:white;border-radius:28px;padding:28px 22px;box-shadow:0 12px 40px rgba(0,0,0,.14);text-align:center;transition:all .3s;border:3px solid transparent;}
+.arrange-card.correct{border-color:#00E676;background:linear-gradient(135deg,#F0FFF4,#DCFCE7);}
+.arrange-card.wrong{border-color:#FF1744;background:linear-gradient(135deg,#FFF5F5,#FEE2E2);}
+.arr-question-label{font-size:1.15rem;font-weight:900;background:linear-gradient(90deg,#00A550,#00C853);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+.arr-emoji{font-size:3rem;margin-bottom:4px;display:block;}
+.area-label{font-size:.78rem;font-weight:700;color:#aaa;margin-bottom:5px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:18px;border:2px dashed #81C784;margin-bottom:14px;}
+.bank-word{background:white;border:2.5px solid #81C784;border-radius:30px;padding:8px 18px;font-family:'Tajawal',sans-serif;font-size:1.15rem;font-weight:700;cursor:pointer;transition:all .22s;color:#1B5E20;box-shadow:0 3px 10px rgba(0,165,80,.2);}
+.bank-word:hover{background:linear-gradient(135deg,#00A550,#00C853);color:white;border-color:transparent;transform:scale(1.07);}
+.answer-area{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;background:linear-gradient(135deg,#F1F8E9,#DCEDC8);border-radius:18px;border:2.5px solid #AED581;margin-bottom:16px;}
+.answer-word{background:linear-gradient(135deg,#1976D2,#1565C0);color:white;border-radius:30px;padding:8px 18px;font-family:'Tajawal',sans-serif;font-size:1.15rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 3px 10px rgba(25,118,210,.3);}
+.answer-word:hover{background:linear-gradient(135deg,#0D47A1,#1565C0);transform:scale(1.07);}
+.check-btn{background:linear-gradient(135deg,#00A550,#1B5E20);color:white;border:none;border-radius:50px;padding:13px 38px;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 5px 18px rgba(0,165,80,.4);}
+.check-btn:hover{transform:scale(1.05);}
+.feedback-msg{margin-top:14px;font-size:1.15rem;font-weight:900;min-height:34px;line-height:1.5;}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.next-btn{background:linear-gradient(135deg,#00C853,#1B5E20);color:white;border:none;border-radius:50px;padding:12px 36px;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:14px;transition:all .22s;display:none;box-shadow:0 5px 16px rgba(0,200,83,.35);}
+.next-btn.visible{display:inline-block;animation:popIn .3s ease;}
+.next-btn:hover{transform:scale(1.06);}
+.result-screen{display:none;text-align:center;padding:30px 16px 50px;max-width:600px;margin:0 auto;}
+.result-screen.show{display:block;animation:fadeIn .5s ease;}
+.result-emoji{font-size:5.5rem;margin-bottom:10px;}
+.result-title{font-size:2rem;font-weight:900;background:linear-gradient(90deg,#00A550,#00C853,#69F0AE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.result-score-text{font-size:1.1rem;color:#555;margin-bottom:24px;}
+.stars-only-box{background:white;border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);margin-bottom:20px;border-top:6px solid var(--accent);}
+.stars-only-box h3{font-size:1.25rem;font-weight:900;color:var(--text);margin-bottom:10px;}
+.stars-display{display:flex;justify-content:center;gap:6px;font-size:3.2rem;margin-top:8px;}
+.restart-btn{background:linear-gradient(135deg,#00A550,#00C853);color:white;border:none;border-radius:50px;padding:13px 38px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 5px 18px rgba(0,165,80,.38);margin-top:14px;}
+.restart-btn:hover{transform:scale(1.05);}
+.q-type-badge{display:inline-block;padding:5px 18px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:10px;background:linear-gradient(90deg,#00A550,#00C853);color:white;}
+.q-type-badge.mcq-badge{background:linear-gradient(90deg,#1565C0,#1976D2);}
+.arr-sentence-ar{font-size:2rem;font-weight:900;color:#1B5E20;margin-bottom:4px;direction:rtl;}
+.arr-sentence-en{font-size:1rem;color:#666;font-family:'Fredoka One',sans-serif;margin-bottom:8px;}
+
+/* Audio button in quiz below sentence */
+.quiz-audio-row{margin-bottom:10px;}
+
+.mcq-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+.mcq-btn{background:white;border:3px solid #81C784;border-radius:18px;padding:14px 10px;font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .22s;color:#1B5E20;box-shadow:0 3px 10px rgba(0,0,0,.08);}
+.mcq-btn:hover:not(:disabled){background:linear-gradient(135deg,#00A550,#00C853);color:white;border-color:transparent;transform:scale(1.05);}
+.mcq-btn.correct-ans{background:linear-gradient(135deg,#00C853,#1B5E20)!important;color:white!important;border-color:transparent!important;}
+.mcq-btn.wrong-ans{background:linear-gradient(135deg,#FF1744,#B71C1C)!important;color:white!important;border-color:transparent!important;}
+.mcq-btn:disabled{cursor:default;}
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.confetti-piece{position:absolute;animation:fall 1.6s ease-out forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.section-label-banner{text-align:center;margin-bottom:14px;}
+.section-label-banner span{border-radius:20px;padding:6px 20px;font-weight:700;font-size:.9rem;color:white;display:inline-block;}
+.banner-mufrad{background:linear-gradient(90deg,#00A550,#00C853);}
+.banner-muthanna{background:linear-gradient(90deg,#1565C0,#1976D2);}
+.audio-bar{max-width:700px;margin:0 auto 18px;background:white;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-right:6px solid var(--accent);}
+
+/* Rule sentences box */
+.rule-sentences-box{max-width:700px;margin:0 auto 18px;background:white;border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);border-right:6px solid #00C853;}
+.rule-sentence-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #E8F5E9;flex-wrap:wrap;}
+.rule-sentence-row:last-child{border-bottom:none;}
+.rule-sentence-text{font-size:1.2rem;font-weight:900;color:#1B5E20;flex:1;text-align:right;}
+.rule-play-btn{background:linear-gradient(135deg,#00A550,#00C853);border:none;cursor:pointer;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:50px;color:white;font-family:'Tajawal',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(0,165,80,.3);white-space:nowrap;}
+.rule-play-btn:hover:not(:disabled){transform:scale(1.08);}
+.rule-play-btn:disabled{opacity:.6;cursor:wait;}
+.rule-play-btn.playing{animation:btnPulse .55s infinite alternate;background:linear-gradient(135deg,#004D40,#00695C);}
+
+@media(max-width:500px){
+  header h1{font-size:1.6rem;}
+  .verb-arabic{font-size:1.7rem;}
+  .two-formula{grid-template-columns:1fr;}
+  .sentence-arabic{font-size:1.25rem;}
+  .bank-word,.answer-word{font-size:1rem;padding:7px 13px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<header>
+  <div class="teacher-badge">✨ إعداد الأستاذة: <strong>نوران محمد</strong> &nbsp;|&nbsp; Teacher: <strong>Nouran Mohamed</strong> ✨</div>
+  <h1>🌟 أجزاء الجسم 🌟</h1>
+  <p>Body Parts — درس ممتع للصف الأول 🎒</p>
+  <div class="emoji-row">👃 🧠 👄 🦶 👂 🤲 👀</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('lesson',this)">
+    📖 الدرس<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Lesson</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('sentences',this)">
+    💬 الجمل<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Sentences</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('rules',this)">
+    📌 القاعدة<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">The Rule</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('quiz',this)">
+    🎮 اختبار<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Quiz</span>
+  </button>
+</div>
+
+<!-- LESSON -->
+<div id="section-lesson" class="section active">
+  <div class="section-title">🔊 أجزاء الجسم — Body Parts — اضغط للاستماع!</div>
+
+  <div class="section-label-banner"><span class="banner-mufrad">🟢 المفرد — Singular (واحد)</span></div>
+  <div class="verbs-grid">
+    <div class="verb-card v1">
+      <span class="verb-emoji">👃</span>
+      <div class="verb-arabic">أَنْفٌ</div>
+      <div class="verb-english">Nose</div>
+      <span class="type-badge badge-mufrad">مفرد — واحدة</span><br>
+      <button class="play-btn" onclick="speak('أَنْفٌ',this)">🔊 استمع</button>
+    </div>
+    <div class="verb-card v2">
+      <span class="verb-emoji">🧠</span>
+      <div class="verb-arabic">رَأْسٌ</div>
+      <div class="verb-english">Head</div>
+      <span class="type-badge badge-mufrad">مفرد — واحدة</span><br>
+      <button class="play-btn" onclick="speak('رَأْسٌ',this)">🔊 استمع</button>
+    </div>
+    <div class="verb-card v3">
+      <span class="verb-emoji">👄</span>
+      <div class="verb-arabic">فَمٌ</div>
+      <div class="verb-english">Mouth</div>
+      <span class="type-badge badge-mufrad">مفرد — واحد</span><br>
+      <button class="play-btn" onclick="speak('فَمٌ',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <div class="section-label-banner" style="margin-top:6px;"><span class="banner-muthanna">🔵 المثنى — Dual (اثنان)</span></div>
+  <div class="verbs-grid">
+    <div class="verb-card v4">
+      <span class="verb-emoji">🦶🦶</span>
+      <div class="verb-arabic">قَدَمَانِ</div>
+      <div class="verb-english">Two Feet</div>
+      <span class="type-badge badge-muthanna">مثنى — اثنان</span><br>
+      <button class="play-btn" onclick="speak('قَدَمَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="verb-card v5">
+      <span class="verb-emoji">👂👂</span>
+      <div class="verb-arabic">أُذُنَانِ</div>
+      <div class="verb-english">Two Ears</div>
+      <span class="type-badge badge-muthanna">مثنى — اثنان</span><br>
+      <button class="play-btn" onclick="speak('أُذُنَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="verb-card v6">
+      <span class="verb-emoji">🤲</span>
+      <div class="verb-arabic">يَدَانِ</div>
+      <div class="verb-english">Two Hands</div>
+      <span class="type-badge badge-muthanna">مثنى — اثنان</span><br>
+      <button class="play-btn" onclick="speak('يَدَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="verb-card v1">
+      <span class="verb-emoji">👀</span>
+      <div class="verb-arabic">عَيْنَانِ</div>
+      <div class="verb-english">Two Eyes</div>
+      <span class="type-badge badge-muthanna">مثنى — اثنان</span><br>
+      <button class="play-btn" onclick="speak('عَيْنَانِ',this)">🔊 استمع</button>
+    </div>
+  </div>
+</div>
+
+<!-- SENTENCES -->
+<div id="section-sentences" class="section">
+  <div class="section-title">💬 الجمل — Sentences</div>
+  <div class="sentences-grid">
+    <div class="sentence-card s1">
+      <span class="sent-type-tag tag-mufrad">مفرد</span>
+      <div class="sentence-top"><span class="sentence-emoji">👃</span><div class="sentence-arabic">أَنَا لَدِيَّ أَنْفٌ وَاحِدَة</div></div>
+      <div class="sentence-english">I have one nose</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>أَنْفٌ</span> = nose &nbsp;|&nbsp;<span>واحدة</span> = one</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ أَنْفٌ وَاحِدَة',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s2">
+      <span class="sent-type-tag tag-mufrad">مفرد</span>
+      <div class="sentence-top"><span class="sentence-emoji">🧠</span><div class="sentence-arabic">أَنَا لَدِيَّ رَأْسٌ وَاحِدَة</div></div>
+      <div class="sentence-english">I have one head</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>رَأْسٌ</span> = head &nbsp;|&nbsp;<span>واحدة</span> = one</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ رَأْسٌ وَاحِدَة',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s3">
+      <span class="sent-type-tag tag-mufrad">مفرد</span>
+      <div class="sentence-top"><span class="sentence-emoji">👄</span><div class="sentence-arabic">أَنَا لَدِيَّ فَمٌ وَاحِد</div></div>
+      <div class="sentence-english">I have one mouth</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>فَمٌ</span> = mouth &nbsp;|&nbsp;<span>واحد</span> = one</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ فَمٌ وَاحِد',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s4">
+      <span class="sent-type-tag tag-muthanna">مثنى</span>
+      <div class="sentence-top"><span class="sentence-emoji">🦶🦶</span><div class="sentence-arabic">أَنَا لَدِيَّ قَدَمَانِ</div></div>
+      <div class="sentence-english">I have two feet</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>قَدَمَانِ</span> = two feet (مثنى)</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ قَدَمَانِ',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s5">
+      <span class="sent-type-tag tag-muthanna">مثنى</span>
+      <div class="sentence-top"><span class="sentence-emoji">👂👂</span><div class="sentence-arabic">أَنَا لَدِيَّ أُذُنَانِ</div></div>
+      <div class="sentence-english">I have two ears</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>أُذُنَانِ</span> = two ears (مثنى)</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ أُذُنَانِ',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s6">
+      <span class="sent-type-tag tag-muthanna">مثنى</span>
+      <div class="sentence-top"><span class="sentence-emoji">🤲</span><div class="sentence-arabic">أَنَا لَدِيَّ يَدَانِ</div></div>
+      <div class="sentence-english">I have two hands</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>يَدَانِ</span> = two hands (مثنى)</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ يَدَانِ',this)">🔊 استمع للجملة</button></div>
+    </div>
+    <div class="sentence-card s1">
+      <span class="sent-type-tag tag-muthanna">مثنى</span>
+      <div class="sentence-top"><span class="sentence-emoji">👀</span><div class="sentence-arabic">أَنَا لَدِيَّ عَيْنَانِ</div></div>
+      <div class="sentence-english">I have two eyes</div>
+      <div class="sentence-breakdown"><span>أنا</span> = I &nbsp;|&nbsp;<span>لديّ</span> = I have &nbsp;|&nbsp;<span>عَيْنَانِ</span> = two eyes (مثنى)</div>
+      <div class="sentence-audio"><button class="play-btn" onclick="speak('أَنَا لَدِيَّ عَيْنَانِ',this)">🔊 استمع للجملة</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div id="section-rules" class="section">
+  <div class="section-title">📌 القاعدة — The Rule</div>
+
+  <!-- Audio bar for rules -->
+  <div class="audio-bar">
+    <span style="font-size:1.05rem;font-weight:700;color:#1B5E20;">🔊 استمع للقاعدة</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="play-btn" style="background:linear-gradient(135deg,#00A550,#00C853);min-width:auto;" onclick="speak('الْمُفْرَدُ هُوَ الِاسْمُ الَّذِي يَدُلُّ عَلَى شَيْءٍ وَاحِدٍ. مِثْلُ: أَنْفٌ، وَرَأْسٌ، وَفَمٌ.',this)">🔊 المفرد</button>
+      <button class="play-btn" style="background:linear-gradient(135deg,#1565C0,#1976D2);min-width:auto;" onclick="speak('الْمُثَنَّى هُوَ الِاسْمُ الَّذِي يَدُلُّ عَلَى شَيْئَيْنِ اثْنَيْنِ. نُضِيفُ أَنِ فِي آخِرِ الِاسْمِ. مِثْلُ: قَدَمَانِ، وَأُذُنَانِ، وَيَدَانِ، وَعَيْنَانِ.',this)">🔊 المثنى</button>
+      <button class="play-btn" style="background:linear-gradient(135deg,#004D40,#00695C);min-width:auto;" onclick="speak('أَنَا لَدِيَّ أَنْفٌ وَاحِدَة. أَنَا لَدِيَّ رَأْسٌ وَاحِدَة. أَنَا لَدِيَّ فَمٌ وَاحِد. أَنَا لَدِيَّ قَدَمَانِ. أَنَا لَدِيَّ أُذُنَانِ. أَنَا لَدِيَّ يَدَانِ. أَنَا لَدِيَّ عَيْنَانِ.',this)">🔊 الجمل كلها</button>
+    </div>
+  </div>
+
+  <div class="rule-box" style="border-color:#00A550;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">
+    <h3 style="color:#1B5E20;font-size:1.3rem;">🟢 المفرد — Singular</h3>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">✨</span>
+      <div><strong>المفرد</strong> هو الاسم الذي يدل على <strong style="color:#00A550">شيء واحد</strong> فقط.<br>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:.82rem;color:#888;">Singular = ONE thing only!</span></div>
+    </div>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">👉</span>
+      <div>أمثلة: <strong style="color:#1B5E20;font-size:1.1rem;">أَنْفٌ &nbsp; رَأْسٌ &nbsp; فَمٌ</strong><br>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:.8rem;color:#888;">nose, head, mouth — we have ONE of each</span></div>
+    </div>
+  </div>
+
+  <div class="rule-box" style="border-color:#1565C0;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);">
+    <h3 style="color:#0D47A1;font-size:1.3rem;">🔵 المثنى — Dual</h3>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">✨</span>
+      <div><strong>المثنى</strong> هو الاسم الذي يدل على <strong style="color:#1565C0">شيئَيْن اثنين</strong>.<br>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:.82rem;color:#888;">Dual = exactly TWO things!</span></div>
+    </div>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">🔗</span>
+      <div>نضيف <strong style="color:#1565C0;font-size:1.2rem;">ـَانِ</strong> في آخر الاسم لنجعله مثنى<br>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:.8rem;color:#888;">Add <strong>ـَانِ</strong> to the end to make it Dual</span></div>
+    </div>
+    <div class="rule-item" style="background:white;">
+      <span class="rule-icon">👉</span>
+      <div>أمثلة: <strong style="color:#0D47A1;font-size:1.1rem;">قَدَمَانِ &nbsp; أُذُنَانِ &nbsp; يَدَانِ &nbsp; عَيْنَانِ</strong><br>
+      <span style="font-family:'Fredoka One',sans-serif;font-size:.8rem;color:#888;">two feet, two ears, two hands, two eyes</span></div>
+    </div>
+  </div>
+
+  <div class="two-formula">
+    <div class="formula-mini fm">
+      <div style="font-size:.85rem;opacity:.9;font-weight:400;margin-bottom:8px;">المفرد — Singular</div>
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">أنا</span>&nbsp;+&nbsp;
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">لديّ</span>&nbsp;+&nbsp;
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">اسم مفرد</span>&nbsp;+&nbsp;
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">واحد/ة</span>
+      <br><br><span style="font-size:.8rem;opacity:.88;font-weight:400;">I have + one + (body part)</span>
+    </div>
+    <div class="formula-mini fm2">
+      <div style="font-size:.85rem;opacity:.9;font-weight:400;margin-bottom:8px;">المثنى — Dual</div>
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">أنا</span>&nbsp;+&nbsp;
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">لديّ</span>&nbsp;+&nbsp;
+      <span style="background:rgba(255,255,255,.22);border-radius:10px;padding:5px 12px;">اسم + ـَانِ</span>
+      <br><br><span style="font-size:.8rem;opacity:.88;font-weight:400;">I have + (body part) + ـَانِ</span>
+    </div>
+  </div>
+
+  <!-- All sentences with audio BELOW each sentence -->
+  <div class="rule-sentences-box">
+    <h3 style="color:#1B5E20;font-size:1.15rem;margin-bottom:14px;">📢 استمع لكل جملة — Listen to each sentence</h3>
+
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">👃 أَنَا لَدِيَّ أَنْفٌ وَاحِدَة</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ أَنْفٌ وَاحِدَة',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">🧠 أَنَا لَدِيَّ رَأْسٌ وَاحِدَة</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ رَأْسٌ وَاحِدَة',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">👄 أَنَا لَدِيَّ فَمٌ وَاحِد</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ فَمٌ وَاحِد',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">🦶🦶 أَنَا لَدِيَّ قَدَمَانِ</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ قَدَمَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">👂👂 أَنَا لَدِيَّ أُذُنَانِ</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ أُذُنَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">🤲 أَنَا لَدِيَّ يَدَانِ</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ يَدَانِ',this)">🔊 استمع</button>
+    </div>
+    <div class="rule-sentence-row">
+      <div class="rule-sentence-text">👀 أَنَا لَدِيَّ عَيْنَانِ</div>
+      <button class="rule-play-btn" onclick="speak('أَنَا لَدِيَّ عَيْنَانِ',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <div class="rule-box" style="border-color:#69F0AE;background:#FFFDE7;">
+    <h3 style="color:#33691E;">📋 جدول أجزاء الجسم</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:.95rem;">
+      <tr style="background:#F1F8E9;">
+        <th style="padding:10px;text-align:center;">العضو</th>
+        <th style="padding:10px;text-align:center;">Body Part</th>
+        <th style="padding:10px;text-align:center;">النوع</th>
+        <th style="padding:10px;text-align:center;">Type</th>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#1B5E20;">👃 أَنْفٌ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Nose</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#00A550;">مفرد</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Singular</td>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;background:#F1F8E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#2E7D32;">🧠 رَأْسٌ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Head</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#00A550;">مفرد</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Singular</td>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#00695C;">👄 فَمٌ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Mouth</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#00A550;">مفرد</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Singular</td>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;background:#F1F8E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#1B5E20;">🦶🦶 قَدَمَانِ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Two Feet</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#1565C0;">مثنى</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Dual</td>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#004D40;">👂👂 أُذُنَانِ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Two Ears</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#1565C0;">مثنى</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Dual</td>
+      </tr>
+      <tr style="border-bottom:1px solid #E8F5E9;background:#F1F8E9;">
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#1B5E20;">🤲 يَدَانِ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Two Hands</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#1565C0;">مثنى</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Dual</td>
+      </tr>
+      <tr>
+        <td style="padding:10px;text-align:center;font-size:1.2rem;font-weight:900;color:#2E7D32;">👀 عَيْنَانِ</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Two Eyes</td>
+        <td style="padding:10px;text-align:center;font-weight:900;color:#1565C0;">مثنى</td>
+        <td style="padding:10px;text-align:center;font-family:'Fredoka One',sans-serif;color:#666;">Dual</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="section-quiz" class="section">
+  <div class="section-title">🎮 اختبار أجزاء الجسم!</div>
+  <div class="quiz-container">
+    <div class="score-bar">
+      <div class="score-pill">✅ <span id="scoreCorrect">0</span></div>
+      <div class="score-pill">❌ <span id="scoreWrong">0</span></div>
+      <div class="score-pill">📝 <span id="qNum">1</span> / <span id="qTotal">10</span></div>
+    </div>
+    <div class="quiz-progress" id="quizProgress"></div>
+
+    <div class="arrange-card" id="arrangeCard" style="display:none;">
+      <div class="q-type-badge" id="qTypeBadge"></div>
+      <span class="arr-emoji" id="arrEmoji"></span>
+      <div class="arr-sentence-ar" id="arrSentenceAr"></div>
+      <div class="arr-sentence-en" id="arrSentenceEn"></div>
+      <!-- زر الصوت تحت الجملة مباشرة -->
+      <div class="quiz-audio-row">
+        <button class="play-btn" id="arrAudioBtn" onclick="speakCurrentArrange(this)" style="margin:0 auto;">🔊 استمع للجملة</button>
+      </div>
+      <div class="arr-question-label">🔀 رتّب الكلمات لتكوّن الجملة الصحيحة!</div>
+      <div class="area-label">📥 ضع الكلمات هنا بالترتيب</div>
+      <div class="answer-area" id="answerArea"></div>
+      <div class="area-label">🔤 الكلمات المتاحة</div>
+      <div class="word-bank" id="wordBank"></div>
+      <button class="check-btn" onclick="checkArrange()">✔ تحقق من الإجابة</button>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQ()">التالي ←</button>
+    </div>
+
+    <div class="arrange-card" id="mcqCard" style="display:none;">
+      <div class="q-type-badge mcq-badge" id="mcqBadge">💡 ما هذا؟</div>
+      <span class="arr-emoji" id="mcqEmoji"></span>
+      <div class="arr-sentence-ar" id="mcqWord"></div>
+      <div class="arr-sentence-en" id="mcqHint"></div>
+      <!-- زر الصوت تحت السؤال -->
+      <div class="quiz-audio-row">
+        <button class="play-btn" id="mcqAudioBtn" onclick="speakCurrentMCQ(this)" style="margin:0 auto;">🔊 استمع للسؤال</button>
+      </div>
+      <div class="mcq-options" id="mcqOptions"></div>
+      <div class="feedback-msg" id="mcqFeedback"></div>
+      <button class="next-btn" id="mcqNextBtn" onclick="nextQ()">التالي ←</button>
+    </div>
+
+    <div class="result-screen" id="resultScreen">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-score-text" id="resultScoreText"></div>
+      <div class="stars-only-box">
+        <h3>🌟 تقييمك للدرس</h3>
+        <div class="stars-display" id="starsDisplay"></div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== AUDIO EFFECTS =====
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+let audioCtx=null;
+function getAC(){if(!audioCtx)audioCtx=new AudioCtx();return audioCtx;}
+function playCorrectSound(){
+  try{const c=getAC();[523,659,784,1046].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';const t=c.currentTime+i*.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.linearRampToValueAtTime(0,t+.2);o.start(t);o.stop(t+.25);});}catch(e){}
+}
+function playWrongSound(){
+  try{const c=getAC();[300,250].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sawtooth';const t=c.currentTime+i*.18;g.gain.setValueAtTime(.2,t);g.gain.linearRampToValueAtTime(0,t+.18);o.start(t);o.stop(t+.2);});}catch(e){}
+}
+function playWinSound(){
+  try{const c=getAC();[523,659,784,659,784,1046].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';const t=c.currentTime+i*.13;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.04);g.gain.linearRampToValueAtTime(0,t+.22);o.start(t);o.stop(t+.25);});}catch(e){}
+}
+
+// ===== SPEECH =====
+function speak(text, btn){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  if(btn){btn.disabled=true;btn.classList.add('playing');}
+  const done=()=>{if(btn){btn.disabled=false;btn.classList.remove('playing');}};
+  setTimeout(()=>{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA';u.rate=0.75;u.pitch=1.1;
+    const vv=window.speechSynthesis.getVoices();
+    const ar=vv.find(v=>v.lang.startsWith('ar')&&/layla|samira|female|woman/i.test(v.name))||vv.find(v=>v.lang.startsWith('ar'));
+    if(ar)u.voice=ar;
+    let started=false;
+    const t=setTimeout(()=>{if(!started)done();},4000);
+    u.onstart=()=>{started=true;clearTimeout(t);};
+    const tk=setInterval(()=>{if(window.speechSynthesis.paused)window.speechSynthesis.resume();},5000);
+    u.onend=()=>{clearInterval(tk);clearTimeout(t);done();};
+    u.onerror=()=>{clearInterval(tk);clearTimeout(t);done();};
+    window.speechSynthesis.speak(u);
+  },90);
+}
+
+// قراءة الجملة عربي ثم إنجليزي
+function speakBoth(arText, enText){
+  window.speechSynthesis.cancel();
+  setTimeout(()=>{
+    const vv=window.speechSynthesis.getVoices();
+    const ar=vv.find(v=>v.lang.startsWith('ar')&&/layla|samira|female|woman/i.test(v.name))||vv.find(v=>v.lang.startsWith('ar'));
+    const en=vv.find(v=>v.lang.startsWith('en')&&/samantha|victoria|karen|tessa|zira/i.test(v.name))||vv.find(v=>v.lang==='en-US')||vv.find(v=>v.lang.startsWith('en'));
+    const u1=new SpeechSynthesisUtterance(arText);
+    u1.lang='ar-SA';u1.rate=0.75;u1.pitch=1.1;
+    if(ar)u1.voice=ar;
+    window.speechSynthesis.speak(u1);
+    if(enText){
+      u1.onend=()=>{
+        setTimeout(()=>{
+          const u2=new SpeechSynthesisUtterance(enText);
+          u2.lang='en-US';u2.rate=0.82;u2.pitch=1.2;
+          if(en)u2.voice=en;
+          window.speechSynthesis.speak(u2);
+        },400);
+      };
+    }
+  },100);
+}
+
+const praises=['مُمْتَازٌ!','أَحْسَنْتَ!','بَرَافُو!','رَائِعٌ جِدًّا!','عَظِيمٌ!','جَمِيلٌ!'];
+let praiseIdx=0;
+function speakPraise(){
+  const p=praises[praiseIdx%praises.length];praiseIdx++;
+  setTimeout(()=>speak(p,null),380);
+}
+
+// TABS
+function showTab(name,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(name==='quiz')initQuiz();
+}
+
+// ===== QUIZ DATA =====
+// بيانات الاختبار مع التشكيل الكامل بالتنوين
+const arrangeQs=[
+  {emoji:'👃', arabic:'أَنَا لَدِيَّ أَنْفٌ وَاحِدَة', english:'I have one nose',
+   speakAr:'أَنَا لَدِيَّ أَنْفٌ وَاحِدَة', speakEn:'I have one nose',
+   words:['أنا','لديّ','أنفٌ','واحدة'], correct:['أنا','لديّ','أنفٌ','واحدة']},
+  {emoji:'👄', arabic:'أَنَا لَدِيَّ فَمٌ وَاحِد', english:'I have one mouth',
+   speakAr:'أَنَا لَدِيَّ فَمٌ وَاحِد', speakEn:'I have one mouth',
+   words:['أنا','لديّ','فمٌ','واحد'], correct:['أنا','لديّ','فمٌ','واحد']},
+  {emoji:'🧠', arabic:'أَنَا لَدِيَّ رَأْسٌ وَاحِدَة', english:'I have one head',
+   speakAr:'أَنَا لَدِيَّ رَأْسٌ وَاحِدَة', speakEn:'I have one head',
+   words:['أنا','لديّ','رأسٌ','واحدة'], correct:['أنا','لديّ','رأسٌ','واحدة']},
+  {emoji:'🦶🦶', arabic:'أَنَا لَدِيَّ قَدَمَانِ', english:'I have two feet',
+   speakAr:'أَنَا لَدِيَّ قَدَمَانِ', speakEn:'I have two feet',
+   words:['أنا','لديّ','قدمانِ'], correct:['أنا','لديّ','قدمانِ']},
+  {emoji:'👀', arabic:'أَنَا لَدِيَّ عَيْنَانِ', english:'I have two eyes',
+   speakAr:'أَنَا لَدِيَّ عَيْنَانِ', speakEn:'I have two eyes',
+   words:['أنا','لديّ','عينانِ'], correct:['أنا','لديّ','عينانِ']},
+  {emoji:'👂👂', arabic:'أَنَا لَدِيَّ أُذُنَانِ', english:'I have two ears',
+   speakAr:'أَنَا لَدِيَّ أُذُنَانِ', speakEn:'I have two ears',
+   words:['أنا','لديّ','أذنانِ'], correct:['أنا','لديّ','أذنانِ']},
+  {emoji:'🤲', arabic:'أَنَا لَدِيَّ يَدَانِ', english:'I have two hands',
+   speakAr:'أَنَا لَدِيَّ يَدَانِ', speakEn:'I have two hands',
+   words:['أنا','لديّ','يدانِ'], correct:['أنا','لديّ','يدانِ']},
+];
+
+const mcqQs=[
+  {emoji:'👃', word:'أَنْفٌ', speakQ:'أَنْفٌ', correctEn:'Nose',
+   options:['Nose','Head','Mouth','Ear'], hint:'ما هذا بالإنجليزي؟'},
+  {emoji:'🧠', word:'رَأْسٌ', speakQ:'رَأْسٌ', correctEn:'Head',
+   options:['Foot','Hand','Eye','Head'], hint:'ما هذا بالإنجليزي؟'},
+  {emoji:'👄', word:'فَمٌ', speakQ:'فَمٌ', correctEn:'Mouth',
+   options:['Mouth','Nose','Ear','Head'], hint:'ما هذا بالإنجليزي؟'},
+  {emoji:'🦶🦶', word:'قَدَمَانِ', speakQ:'قَدَمَانِ', correctEn:'Two Feet',
+   options:['Two Eyes','Two Ears','Two Feet','Two Hands'], hint:'ما معنى هذا المثنى؟'},
+  {emoji:'👂👂', word:'أُذُنَانِ', speakQ:'أُذُنَانِ', correctEn:'Two Ears',
+   options:['Two Feet','Two Ears','Two Hands','Two Eyes'], hint:'ما معنى هذا المثنى؟'},
+  {emoji:'🤲', word:'يَدَانِ', speakQ:'يَدَانِ', correctEn:'Two Hands',
+   options:['Two Feet','Two Ears','Two Eyes','Two Hands'], hint:'ما معنى هذا المثنى؟'},
+  {emoji:'👀', word:'عَيْنَانِ', speakQ:'عَيْنَانِ', correctEn:'Two Eyes',
+   options:['Two Hands','Two Eyes','Two Ears','Two Feet'], hint:'ما معنى هذا المثنى؟'},
+  {emoji:'🧠', word:'أَنَا لَدِيَّ رَأْسٌ وَاحِدَة', speakQ:'أَنَا لَدِيَّ رَأْسٌ وَاحِدَة', correctEn:'مفرد',
+   options:['مفرد','مثنى'], hint:'ما نوع الاسم في الجملة؟'},
+  {emoji:'👂👂', word:'أَنَا لَدِيَّ أُذُنَانِ', speakQ:'أَنَا لَدِيَّ أُذُنَانِ', correctEn:'مثنى',
+   options:['مفرد','مثنى'], hint:'ما نوع الاسم في الجملة؟'},
+  {emoji:'🤲', word:'أَنَا لَدِيَّ يَدَانِ', speakQ:'أَنَا لَدِيَّ يَدَانِ', correctEn:'مثنى',
+   options:['مفرد','مثنى'], hint:'ما نوع الاسم في الجملة؟'},
+];
+
+// حفظ السؤال الحالي للزر اليدوي
+let currentArrangeData=null;
+let currentMCQData=null;
+
+function speakCurrentArrange(btn){
+  if(currentArrangeData) speak(currentArrangeData.speakAr, btn);
+}
+function speakCurrentMCQ(btn){
+  if(currentMCQData) speak(currentMCQData.speakQ + ' ... ' + currentMCQData.hint, btn);
+}
+
+function buildAllQuestions(){
+  const arrIdx=shuffle([0,1,2,3,4,5,6]).slice(0,5);
+  const arr=arrIdx.map(i=>({type:'arrange',data:arrangeQs[i]}));
+  const mcqIdx=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,5);
+  const mcq=mcqIdx.map(i=>({type:'mcq',data:mcqQs[i]}));
+  return shuffle([...arr,...mcq]);
+}
+
+let allQuestions=[],currentQ=0,score=0,wrongCount=0,answered=false;
+let selectedWords=[],availableWords=[];
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+
+function initQuiz(){
+  allQuestions=buildAllQuestions();
+  currentQ=0;score=0;wrongCount=0;answered=false;
+  document.getElementById('scoreCorrect').textContent=0;
+  document.getElementById('scoreWrong').textContent=0;
+  document.getElementById('qTotal').textContent=allQuestions.length;
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('mcqCard').style.display='none';
+  buildDots();renderQ();
+}
+
+function buildDots(){
+  const c=document.getElementById('quizProgress');c.innerHTML='';
+  allQuestions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='progress-dot'+(i===0?' current':'');
+    d.id='dot-'+i;c.appendChild(d);
+  });
+}
+
+function renderQ(){
+  if(currentQ>=allQuestions.length){showResult();return;}
+  const q=allQuestions[currentQ];
+  document.getElementById('qNum').textContent=currentQ+1;
+  if(q.type==='arrange')renderArrange(q.data);
+  else renderMCQ(q.data);
+}
+
+function renderArrange(s){
+  currentArrangeData=s;
+  document.getElementById('mcqCard').style.display='none';
+  const card=document.getElementById('arrangeCard');
+  card.style.display='block';card.className='arrange-card';
+  answered=false;
+  selectedWords=[];availableWords=shuffle([...s.words]);
+  document.getElementById('qTypeBadge').textContent='🔀 رتّب الجملة — Arrange the sentence';
+  document.getElementById('qTypeBadge').className='q-type-badge';
+  document.getElementById('arrEmoji').textContent=s.emoji;
+  document.getElementById('arrSentenceAr').textContent=s.arabic;
+  document.getElementById('arrSentenceEn').textContent=s.english;
+  document.getElementById('feedbackMsg').textContent='';
+  document.getElementById('nextBtn').classList.remove('visible');
+  // reset audio button
+  const ab=document.getElementById('arrAudioBtn');
+  if(ab){ab.disabled=false;ab.classList.remove('playing');}
+  renderBank();renderAnswer();
+  // قراءة السؤال تلقائياً
+  setTimeout(()=>speakBoth(s.speakAr, s.speakEn), 600);
+}
+
+function renderBank(){
+  const wb=document.getElementById('wordBank');wb.innerHTML='';wb.style.direction='rtl';
+  availableWords.forEach((w,i)=>{
+    const btn=document.createElement('button');btn.className='bank-word';btn.textContent=w;
+    btn.onclick=()=>moveToAnswer(i);wb.appendChild(btn);
+  });
+}
+function renderAnswer(){
+  const aa=document.getElementById('answerArea');aa.innerHTML='';aa.style.direction='rtl';
+  selectedWords.forEach((w,i)=>{
+    const btn=document.createElement('button');btn.className='answer-word';btn.textContent=w;
+    btn.onclick=()=>moveToBank(i);aa.appendChild(btn);
+  });
+}
+function moveToAnswer(idx){if(answered)return;selectedWords.push(availableWords.splice(idx,1)[0]);renderBank();renderAnswer();}
+function moveToBank(idx){if(answered)return;availableWords.push(selectedWords.splice(idx,1)[0]);renderBank();renderAnswer();}
+
+function checkArrange(){
+  if(answered)return;
+  if(selectedWords.length===0){
+    document.getElementById('feedbackMsg').textContent='⚠️ رتّب الكلمات أولاً!';
+    document.getElementById('feedbackMsg').style.color='#FF6D00';return;
+  }
+  const s=allQuestions[currentQ].data;answered=true;
+  const ok=selectedWords.join(' ')===s.correct.join(' ');
+  const dot=document.getElementById('dot-'+currentQ);
+  if(ok){
+    document.getElementById('arrangeCard').classList.add('correct');
+    document.getElementById('feedbackMsg').innerHTML='✅ <span style="font-size:1.3rem">بَرَاڤو! أَحْسَنْتَ! 🌟</span>';
+    document.getElementById('feedbackMsg').style.color='#00C853';
+    score++;document.getElementById('scoreCorrect').textContent=score;
+    if(dot){dot.classList.remove('current');dot.classList.add('done');}
+    playCorrectSound();speakPraise();launchConfetti();
+  }else{
+    document.getElementById('arrangeCard').classList.add('wrong');
+    document.getElementById('feedbackMsg').innerHTML='❌ الترتيب الصحيح: <strong>'+s.correct.join(' ')+'</strong>';
+    document.getElementById('feedbackMsg').style.color='#FF1744';
+    wrongCount++;document.getElementById('scoreWrong').textContent=wrongCount;
+    if(dot){dot.classList.remove('current');dot.classList.add('wrong-done');}
+    playWrongSound();
+    setTimeout(()=>speak(s.speakAr,null),600);
+  }
+  document.getElementById('nextBtn').classList.add('visible');
+}
+
+function renderMCQ(q){
+  currentMCQData=q;
+  document.getElementById('arrangeCard').style.display='none';
+  const card=document.getElementById('mcqCard');
+  card.style.display='block';card.className='arrange-card';
+  answered=false;
+  document.getElementById('mcqEmoji').textContent=q.emoji;
+  document.getElementById('mcqWord').textContent=q.word;
+  document.getElementById('mcqHint').textContent=q.hint||'ما هذا؟';
+  document.getElementById('mcqFeedback').textContent='';
+  document.getElementById('mcqNextBtn').classList.remove('visible');
+  // reset audio button
+  const ab=document.getElementById('mcqAudioBtn');
+  if(ab){ab.disabled=false;ab.classList.remove('playing');}
+  const opts=document.getElementById('mcqOptions');opts.innerHTML='';
+  shuffle([...q.options]).forEach(opt=>{
+    const btn=document.createElement('button');btn.className='mcq-btn';btn.textContent=opt;
+    btn.onclick=()=>checkMCQ(btn,opt,q);opts.appendChild(btn);
+  });
+  // قراءة السؤال تلقائياً
+  setTimeout(()=>speak(q.speakQ+' ... '+q.hint,null),500);
+}
+
+function checkMCQ(btn,chosen,q){
+  if(answered)return;answered=true;
+  const dot=document.getElementById('dot-'+currentQ);
+  document.querySelectorAll('.mcq-btn').forEach(b=>b.disabled=true);
+  if(chosen===q.correctEn){
+    btn.classList.add('correct-ans');
+    document.getElementById('mcqFeedback').innerHTML='✅ <span style="font-size:1.3rem">بَرَاڤو! أَحْسَنْتَ! 🌟</span>';
+    document.getElementById('mcqFeedback').style.color='#00C853';
+    score++;document.getElementById('scoreCorrect').textContent=score;
+    if(dot){dot.classList.remove('current');dot.classList.add('done');}
+    playCorrectSound();speakPraise();launchConfetti();
+  }else{
+    btn.classList.add('wrong-ans');
+    document.querySelectorAll('.mcq-btn').forEach(b=>{if(b.textContent===q.correctEn)b.classList.add('correct-ans');});
+    document.getElementById('mcqFeedback').innerHTML='❌ الإجابة الصحيحة: <strong>'+q.correctEn+'</strong>';
+    document.getElementById('mcqFeedback').style.color='#FF1744';
+    wrongCount++;document.getElementById('scoreWrong').textContent=wrongCount;
+    if(dot){dot.classList.remove('current');dot.classList.add('wrong-done');}
+    playWrongSound();
+    setTimeout(()=>speak(q.speakQ,null),600);
+  }
+  document.getElementById('mcqNextBtn').classList.add('visible');
+}
+
+function nextQ(){
+  currentQ++;
+  const nd=document.getElementById('dot-'+currentQ);
+  if(nd)nd.classList.add('current');
+  renderQ();
+}
+
+function restartQuiz(){
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('mcqCard').style.display='none';
+  initQuiz();
+}
+
+function showResult(){
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('mcqCard').style.display='none';
+  document.getElementById('resultScreen').classList.add('show');
+  const total=allQuestions.length,pct=Math.round((score/total)*100);
+  let emoji='💪',title='تدرّب أكثر! Keep Practicing!',stars=1;
+  if(pct===100){emoji='🏆';title='مُمْتَازٌ جِدًّا! Perfect!';stars=5;playWinSound();launchConfetti();}
+  else if(pct>=80){emoji='🎉';title='جَيِّدٌ جِدًّا! Very Good!';stars=4;playWinSound();launchConfetti();}
+  else if(pct>=60){emoji='👍';title='جَيِّدٌ! Good!';stars=3;}
+  else if(pct>=40){emoji='💪';title='تَدَرَّبْ أَكْثَر!';stars=2;}
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultScoreText').textContent=score+' / '+total+' — '+pct+'%';
+  const el=document.getElementById('starsDisplay');el.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const s=document.createElement('span');
+    s.textContent=i<=stars?'⭐':'☆';
+    s.style.filter=i<=stars?'none':'grayscale(1) brightness(.6)';
+    el.appendChild(s);
+  }
+  setTimeout(()=>speak(title,null),700);
+}
+
+function launchConfetti(){
+  const colors=['#00A550','#00C853','#69F0AE','#1565C0','#FFD600','#FF6D00','#B9F6CA','#CCFF90'];
+  const c=document.getElementById('confettiContainer');
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${7+Math.random()*11}px;height:${7+Math.random()*11}px;border-radius:${Math.random()>.5?'50%':'4px'};animation-delay:${Math.random()*1.3}s;animation-duration:${1.3+Math.random()*1.1}s;`;
+    c.appendChild(p);setTimeout(()=>p.remove(),3000);
+  }
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('qTotal').textContent=10;
+  if(window.speechSynthesis){
+    window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+  }
+});
+</script>
+</body>
+</html>
